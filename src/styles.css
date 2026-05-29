@@ -1,0 +1,186 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "Fraunces", "Inter", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+
+  --color-platform-x: var(--platform-x);
+  --color-platform-linkedin: var(--platform-linkedin);
+  --color-platform-instagram: var(--platform-instagram);
+  --color-platform-facebook: var(--platform-facebook);
+  --color-platform-tiktok: var(--platform-tiktok);
+  --color-platform-threads: var(--platform-threads);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --shadow-elegant: 0 1px 2px 0 oklch(0 0 0 / 0.04), 0 1px 3px 0 oklch(0 0 0 / 0.06);
+  --shadow-pop: 0 8px 24px -8px oklch(0 0 0 / 0.12), 0 2px 6px -2px oklch(0 0 0 / 0.06);
+}
+
+:root {
+  /* OptimOwl palette — extracted from the brand mark.
+     Primary: terracotta / burnt sienna (the owl's body & "K" mark).
+     Accent:  golden amber (the eye rings).
+     Surface: warm ivory / cream parchment.
+     Ink:     deep teal-black (the brow strokes). */
+  --radius: 0.625rem;
+
+  --background: oklch(0.975 0.022 78);   /* warm parchment */
+  --foreground: oklch(0.22 0.025 200);   /* deep teal ink */
+  --card: oklch(0.99 0.012 80);
+  --card-foreground: oklch(0.22 0.025 200);
+  --popover: oklch(0.99 0.012 80);
+  --popover-foreground: oklch(0.22 0.025 200);
+
+  --primary: oklch(0.56 0.16 38);        /* terracotta */
+  --primary-foreground: oklch(0.985 0.015 80);
+
+  --secondary: oklch(0.945 0.03 78);     /* soft cream */
+  --secondary-foreground: oklch(0.28 0.04 38);
+
+  --muted: oklch(0.945 0.022 78);
+  --muted-foreground: oklch(0.48 0.03 50);
+
+  --accent: oklch(0.78 0.15 78);         /* amber */
+  --accent-foreground: oklch(0.22 0.025 200);
+
+  --destructive: oklch(0.55 0.2 28);     /* red diamond */
+  --destructive-foreground: oklch(0.985 0.015 80);
+
+  --success: oklch(0.62 0.13 150);
+  --success-foreground: oklch(0.99 0 0);
+
+  --warning: oklch(0.78 0.15 78);
+  --warning-foreground: oklch(0.22 0.025 200);
+
+  --border: oklch(0.88 0.025 70);
+  --input: oklch(0.88 0.025 70);
+  --ring: oklch(0.56 0.16 38);
+
+  --platform-x: oklch(0.2 0 0);
+  --platform-linkedin: oklch(0.45 0.15 245);
+  --platform-instagram: oklch(0.6 0.22 15);
+  --platform-facebook: oklch(0.5 0.2 260);
+  --platform-tiktok: oklch(0.3 0.05 200);
+  --platform-threads: oklch(0.25 0.01 280);
+
+  --sidebar: oklch(0.96 0.025 78);
+  --sidebar-foreground: oklch(0.28 0.03 200);
+  --sidebar-border: oklch(0.88 0.025 70);
+  --sidebar-accent: oklch(0.92 0.04 70);
+  --sidebar-accent-foreground: oklch(0.28 0.04 38);
+
+  --chart-1: oklch(0.56 0.16 38);   /* terracotta */
+  --chart-2: oklch(0.78 0.15 78);   /* amber */
+  --chart-3: oklch(0.45 0.05 200);  /* teal ink */
+  --chart-4: oklch(0.62 0.13 150);  /* moss */
+  --chart-5: oklch(0.55 0.2 28);    /* red */
+}
+
+.dark {
+  --background: oklch(0.18 0.018 200);   /* deep teal-black */
+  --foreground: oklch(0.94 0.02 78);
+  --card: oklch(0.22 0.02 200);
+  --card-foreground: oklch(0.94 0.02 78);
+  --popover: oklch(0.22 0.02 200);
+  --popover-foreground: oklch(0.94 0.02 78);
+
+  --primary: oklch(0.68 0.16 40);        /* glowing terracotta */
+  --primary-foreground: oklch(0.16 0.018 200);
+
+  --secondary: oklch(0.26 0.02 200);
+  --secondary-foreground: oklch(0.94 0.02 78);
+
+  --muted: oklch(0.26 0.02 200);
+  --muted-foreground: oklch(0.7 0.025 78);
+
+  --accent: oklch(0.78 0.15 78);         /* amber */
+  --accent-foreground: oklch(0.18 0.018 200);
+
+  --destructive: oklch(0.65 0.2 28);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --success: oklch(0.7 0.14 150);
+  --success-foreground: oklch(0.16 0.018 200);
+
+  --warning: oklch(0.82 0.15 78);
+  --warning-foreground: oklch(0.16 0.018 200);
+
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.1);
+  --ring: oklch(0.68 0.16 40);
+
+  --platform-x: oklch(0.95 0 0);
+  --platform-linkedin: oklch(0.65 0.18 245);
+  --platform-instagram: oklch(0.7 0.22 15);
+  --platform-facebook: oklch(0.65 0.2 260);
+  --platform-tiktok: oklch(0.85 0.1 200);
+  --platform-threads: oklch(0.95 0 0);
+
+  --sidebar: oklch(0.2 0.018 200);
+  --sidebar-foreground: oklch(0.92 0.02 78);
+  --sidebar-border: oklch(1 0 0 / 0.06);
+  --sidebar-accent: oklch(0.26 0.02 200);
+  --sidebar-accent-foreground: oklch(0.94 0.02 78);
+
+  --chart-1: oklch(0.68 0.16 40);
+  --chart-2: oklch(0.82 0.15 78);
+  --chart-3: oklch(0.7 0.06 200);
+  --chart-4: oklch(0.7 0.14 150);
+  --chart-5: oklch(0.68 0.2 28);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background-color: color-mix(in oklab, var(--primary) 25%, transparent);
+  }
+}
